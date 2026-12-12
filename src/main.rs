@@ -50,10 +50,10 @@ fn sticker_reply(
 ) {
     if let MessageContent::Sticker(sticker) = reply.content {
         if let Some((species, value)) = sticker_map.get(&sticker.file_unique_id.as_str()) {
-            println!(
-                "{} gave {} {} {} points in {}",
-                reply.user, msg.user, value, species, reply.channel
-            );
+            // println!(
+            //     "{} gave {} {} {} points in {}",
+            //     reply.user, msg.user, value, species, reply.channel
+            // );
             db.add_record(
                 reply.id,
                 msg.id,
@@ -65,7 +65,7 @@ fn sticker_reply(
                 reply.time,
             );
         } else {
-            println!("Unknown sticker {}", sticker.file_unique_id)
+            // println!("Unknown sticker {}", sticker.file_unique_id)
         }
     } else {
         unreachable!()
@@ -104,6 +104,6 @@ fn command(msg: Message, db: &mut DbClient, api: &mut API) {
         unreachable!()
     };
 
-    println!("{}", response);
+    // println!("{}", response);
     api.reply(msg.channel_id, msg.id, &response);
 }
