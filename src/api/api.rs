@@ -81,7 +81,7 @@ impl TryFrom<MessageRaw> for (Message, Option<Message>) {
                 content: match (value.text, value.sticker) {
                     (Some(text), None) => MessageContent::Text(text),
                     (None, Some(sticker)) => MessageContent::Sticker(sticker),
-                    (a, b) => {
+                    (_a, _b) => {
                         // println!("{:?}, {:?}", a, b);
                         unreachable!("There should not be more than one content type in a message")
                     }

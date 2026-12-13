@@ -30,13 +30,14 @@ impl DbClient {
         giver: &str,
         recvr: &str,
         channel: &str,
+        channel_id: i64,
         value: i32,
         species: &str,
         timestamp: Timestamp,
     ) {
         self.conn.execute(
-            "INSERT INTO records (reply_id, message_id, giver, recvr, channel, value, species, date) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
-            (reply_id, message_id,  giver, recvr, channel, value, species, timestamp.as_second()),
+            "INSERT INTO records (reply_id, message_id, giver, recvr, channel, channel_id, value, species, date) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            (reply_id, message_id,  giver, recvr, channel, channel_id, value, species, timestamp.as_second()),
         ).unwrap();
     }
 

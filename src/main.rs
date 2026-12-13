@@ -1,4 +1,5 @@
 mod api;
+mod command;
 mod db;
 mod sticker;
 
@@ -60,6 +61,7 @@ fn sticker_reply(
                 reply.user.as_str(),
                 msg.user.as_str(),
                 reply.channel.as_str(),
+                reply.channel_id,
                 *value,
                 &species.to_lowercase().as_str(),
                 reply.time,
